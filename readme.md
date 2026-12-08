@@ -1,3 +1,15 @@
+Configure your PC 
+
+1. git config --global user.name "Lawrence"
+2. git config --global user.email "your-email-or-noreply-address"
+3. git config --global credential.helper manager
+4. git config --global --list : Checks to make sure those globals were saved
+5. Bottom left corner of VScode sign into your GH account
+6. git init : inside the PWD to turn current folder into a Git repo (Creates .git [hidden file] folder that holds history of folder) 
+7. git commit -m "Initial Setup" : Sets up initially
+8. git branch -M main : Names your main branch 'main'  
+9. git remote add origin https://github.com/LawrenceTN/my-new-project.git : Sets origin (nickname) to the address of the created repo you made on github.com
+
 How git branches work:
 
 1. 'main' branch is just the default copy
