@@ -26,3 +26,11 @@ How git branches work:
 8. You will then see the changes. Delete the old branch via "git branch -d 'name'"
 
 ![alt text](image.png)
+
+Commands to run tests:
+1. npx playwright test login.spec.ts --project=chromium
+This just runs the report and shows a result of passes/fails
+2. npx playwright test login.spec.ts --project=chromium --ui
+This brings up a UI & allows you to see everyone line of code and the step-by-step changes of the webpage being tested
+3. npx playwright test login.spec.ts --project=chromium --headed
+Watch the browser in real time. Similar to WDIO.
