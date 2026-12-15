@@ -1,21 +1,27 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
 
-test('standard user can log in', async ({ page }) => {
-  await page.goto('/');
-  await page.getByPlaceholder('Username').fill('standard_user');
-  await page.getByPlaceholder('Password').fill('secret_sauce'); //secret_sauce
-  await page.getByRole('button', { name: 'Login' }).click();
+test.describe('Login', () => {
+  let loginPage: LoginPage;
 
-  await expect(page).toHaveURL(/inventory/);
-  await expect(page.locator('.inventory_item')).toHaveCount(6);
-});
+  test.beforeEach(async ({ page }) => {
+    loginPage = new LoginPage(page);
+    await loginPage.goto();
+  });
 
+  test('standard user can log in', async ({ page }) => {
+    await loginPage.login('standard_user', 'secret_sauce');
+    await expect(page).toHaveURL(/inventory/);
+    await expect(page.locator('.inventory_item')).toHaveCount(6);
+  });
 
-test('wrong password shows an error', async ({ page }) => {
-  await page.goto('/');
-  await page.getByPlaceholder('Username').fill('standard_user');
-  await page.getByPlaceholder('Password').fill('not_the_password');
-  await page.getByRole('button', { name: 'Login' }).click();
+  test('wrong password shows an error', async () => {
+    await loginPage.login('standard_user', 'not_the_password');
+    await expect(loginPage.errorMessage).toContainText('do not match any user');
+  });
 
-  await expect(page.getByText('do not match any user')).toBeVisible();
+  test('locked out user is blocked', async () => {
+    await loginPage.login('locked_out_user', 'secret_sauce');
+    await expect(loginPage.errorMessage).toContainText('locked out');
+  });
 });
